@@ -30,7 +30,7 @@ A lightweight Chrome Extension (Manifest V3) built over a weekend to explore how
 ## How It Works
 
 1. **DOM Observer (`src/content/content.ts`, `src/content/dom.ts`)**
-   - Watches `#screen-chat` via `MutationObserver` and detects incoming stranger messages (`.msg` / `.msg-them`) vs. own/system messages.
+   - Watches `document.body` via `MutationObserver` and reads `#screen-chat` messages (`.msg` / `.msg-them` vs. `.msg-me` / system).
    - Applies a `600ms` burst debounce before triggering generation.
    - Resets conversation state automatically when a chat ends, a new chat starts, or the tab is closed.
    - Renders a floating status pill (`OFF`, `Ready`, `Draft-only`, `Thinking...`, `Replying in Xs...`, `Chat ended`, `Error`).
